@@ -643,6 +643,7 @@ tr:last-child td { border-bottom: none; }
           <select id="f-gen"><option value="M">M – Masculino</option><option value="F">F – Femenino</option><option value="X">X – No binario</option></select>
         </div>
         <div class="field"><label>DNI</label><input type="text" id="f-dni" placeholder="12345678"></div>
+        <div class="field"><label>Fecha de Nacimiento</label><input type="text" id="f-nacimiento" placeholder="DD/MM/AAAA" maxlength="10" oninput="formatFechaNac(this)"></div>
         <div class="field"><label>Teléfono</label><input type="text" id="f-tel" placeholder="2914xxxxxx"></div>
         <div class="field"><label>Email</label><input type="email" id="f-email" placeholder="correo@ejemplo.com"></div>
         <div class="field"><label>Estado Actual</label>
@@ -1220,6 +1221,13 @@ async function initApp(cursoId) {
 function save() { /* no-op: guardamos directo en Sheets con cada operación */ }
 function nextId(arr) { return arr.length ? Math.max(...arr.map(x => parseInt(x.id)||0)) + 1 : 1; }
 
+function formatFechaNac(input) {
+  let v = input.value.replace(/\D/g, '').slice(0, 8);
+  if (v.length >= 5) v = v.slice(0,2) + '/' + v.slice(2,4) + '/' + v.slice(4);
+  else if (v.length >= 3) v = v.slice(0,2) + '/' + v.slice(2);
+  input.value = v;
+}
+
 // ════════════════════════════════════════════════════════
 // ════════════════════════════════════════════════════════
 // NAVIGATION
@@ -1579,6 +1587,7 @@ function editAlumno(id) {
   document.getElementById('f-nombre').value = a.nombre;
   document.getElementById('f-gen').value = a.gen;
   document.getElementById('f-dni').value = a.dni || '';
+  document.getElementById('f-nacimiento').value = a.nacimiento || '';
   document.getElementById('f-tel').value = a.tel || '';
   document.getElementById('f-email').value = a.email || '';
   document.getElementById('f-estado').value = a.estado;
@@ -1592,7 +1601,7 @@ function editAlumno(id) {
 function resetAlumnoForm() {
   document.getElementById('form-alumno-title').textContent = 'Nuevo Alumno';
   document.getElementById('edit-alumno-id').value = '';
-  ['f-nombre','f-dni','f-tel','f-email','f-activacion','f-tutoria','f-obs'].forEach(id=>document.getElementById(id).value='');
+  ['f-nombre','f-nacimiento','f-dni','f-tel','f-email','f-activacion','f-tutoria','f-obs'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('f-gen').value = 'M';
   document.getElementById('f-estado').value = 'Regular';
   document.getElementById('f-motivo').value = 'Alumno Regular';
@@ -1608,6 +1617,7 @@ async function submitAlumno(e) {
     nombre: document.getElementById('f-nombre').value.trim(),
     gen: document.getElementById('f-gen').value,
     dni: document.getElementById('f-dni').value.trim(),
+    nacimiento: document.getElementById('f-nacimiento').value.trim(),
     tel: document.getElementById('f-tel').value.trim(),
     email: document.getElementById('f-email').value.trim(),
     estado: document.getElementById('f-estado').value,
