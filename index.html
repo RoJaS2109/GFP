@@ -116,7 +116,6 @@ tr:last-child td { border-bottom: none; }
 
 /* WEEK CELLS */
 .wc { display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;font-size:0.6rem;font-weight:700;font-family:var(--mono); }
-.wc-C{background:rgba(188,140,255,0.15);color:var(--purple);border:1px solid rgba(188,140,255,0.3)}
 .wc-NC{background:rgba(248,81,73,0.2);color:var(--red);border:1px solid rgba(248,81,73,0.4);animation:pulseRed 2s infinite}
 .wc-A{background:rgba(248,81,73,0.15);color:var(--red);border:1px solid rgba(248,81,73,0.3)}
 .wc-MB{background:rgba(63,185,80,0.18);color:var(--green);border:1px solid rgba(63,185,80,0.35)}
@@ -400,7 +399,7 @@ tr:last-child td { border-bottom: none; }
   <div class="login-box">
     <span class="bolt">⚡</span>
     <h2>Gestión Académica · FP</h2>
-    <p class="login-sub">CFP N° 401 · Sistema de Seguimiento Académico<br>Iniciá sesión con tu cuenta Google institucional</p>
+    <p class="login-sub">Sistema de Seguimiento Académico<br>Iniciá sesión con tu cuenta Google institucional</p>
 
     <!-- Paso 1: Botón Google -->
     <div id="login-step-google">
@@ -439,7 +438,7 @@ tr:last-child td { border-bottom: none; }
   <div class="sidebar-logo">
     <div class="bolt">⚡</div>
     <h2>Gestión Académica · FP</h2>
-    <span>CFP N° 401 · 2026</span>
+    <span id="sidebar-cfp-info">CFP N° 401 · 2026</span>
   </div>
   <nav class="nav">
     <!-- User chip -->
@@ -514,7 +513,7 @@ tr:last-child td { border-bottom: none; }
   <div class="header-row">
     <div class="page-header">
       <h1>⚡ Monitor Académico</h1>
-      <p>Electricidad en Inmuebles · CFP 401 · Ciclo 2026</p>
+      <p id="dash-subtitle">Cargando...</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap" id="dash-badges"></div>
   </div>
@@ -558,7 +557,7 @@ tr:last-child td { border-bottom: none; }
 <!-- ═══════════════════════════════════════════════ ALUMNOS -->
 <div class="section" id="s-alumnos">
   <div class="header-row">
-    <div class="page-header"><h1>Alumnos</h1><p>Registro completo del curso 3004</p></div>
+    <div class="page-header"><h1>Alumnos</h1><p id="alumnos-subtitle">Registro completo del curso</p></div>
     <button class="btn btn-primary write-only" onclick="nav('nuevo-alumno',null)">+ Nuevo Alumno</button>
   </div>
   <div class="search-bar"><span>🔍</span><input type="text" id="search-alumnos" placeholder="Buscar por nombre, DNI, teléfono..." oninput="renderAlumnos()"></div>
@@ -582,12 +581,11 @@ tr:last-child td { border-bottom: none; }
     <div class="page-header"><h1>Seguimiento Semanal de Alumnos</h1><p>Estado semana a semana por alumno</p></div>
   </div>
   <div class="legend-bar" style="flex-wrap:wrap;gap:8px">
-    <span class="leg"><span class="leg-dot" style="background:var(--purple)"></span>C – Con PCP</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--green)"></span>MB – Muy Buen Avance</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--accent2)"></span>B – Buen avance</span>
+    <span class="leg"><span class="leg-dot" style="background:#c8a800;animation:pulseYellow 2s infinite;border-radius:50%"></span>R – Avance Regular</span>
     <span class="leg"><span class="leg-dot" style="background:var(--red)"></span>NC – Sin contacto</span>
     <span class="leg"><span class="leg-dot" style="background:var(--red)"></span>A – Abandonó</span>
-    <span class="leg"><span class="leg-dot" style="background:var(--green)"></span>MB – Muy Buen Avance</span>
-    <span class="leg"><span class="leg-dot" style="background:#c8a800;animation:pulseYellow 2s infinite;border-radius:50%"></span>R – Avance Regular</span>
-    <span class="leg"><span class="leg-dot" style="background:var(--accent2)"></span>B – Buen avance</span>
     <div style="margin-left:auto;display:flex;gap:6px">
       <button id="btn-sem1" class="btn btn-primary btn-sm" onclick="setSemestre(1)" style="font-size:0.72rem;padding:5px 12px">1er Semestre</button>
       <button id="btn-sem2" class="btn btn-sm" onclick="setSemestre(2)" style="font-size:0.72rem;padding:5px 12px;background:var(--surface2);border:1px solid var(--border);color:var(--muted)">2do Semestre</button>
@@ -633,7 +631,7 @@ tr:last-child td { border-bottom: none; }
 
 <!-- ═══════════════════════════════════════════════ NUEVO ALUMNO -->
 <div class="section" id="s-nuevo-alumno">
-  <div class="page-header"><h1 id="form-alumno-title">Nuevo Alumno</h1><p>Registrar en el curso 3004</p></div>
+  <div class="page-header"><h1 id="form-alumno-title">Nuevo Alumno</h1><p id="form-alumno-subtitle">Registrar en el curso</p></div>
   <div class="card" style="max-width:600px">
     <form onsubmit="submitAlumno(event)">
       <input type="hidden" id="edit-alumno-id">
@@ -646,15 +644,17 @@ tr:last-child td { border-bottom: none; }
         <div class="field"><label>Fecha de Nacimiento</label><input type="text" id="f-nacimiento" placeholder="DD/MM/AAAA" maxlength="10" oninput="formatFechaNac(this)"></div>
         <div class="field"><label>Teléfono</label><input type="text" id="f-tel" placeholder="2914xxxxxx"></div>
         <div class="field"><label>Email</label><input type="email" id="f-email" placeholder="correo@ejemplo.com"></div>
+        <div class="field"><label>Dirección</label><input type="text" id="f-direccion" placeholder="Calle 1234, Piso/Depto"></div>
+        <div class="field"><label>Nacionalidad</label><input type="text" id="f-nacionalidad" placeholder="Argentina"></div>
         <div class="field"><label>Estado Actual</label>
           <select id="f-estado">
-            <option>Regular</option><option>Con PCP</option><option>Reincorporado</option>
-            <option>Abandonó</option><option>Egresó</option>
+            <option>Trayectoria Continua</option><option>Bajo PCP</option><option>Reinserción lograda</option>
+            <option>Deserción no recuperada</option><option>Egresó</option>
           </select>
         </div>
         <div class="field"><label>Motivo de Activación</label>
           <select id="f-motivo">
-            <option>Alumno Regular</option><option>Enfermedad</option><option>Razones laborales</option>
+            <option value="">—</option><option>Enfermedad</option><option>Razones laborales</option>
             <option>Emergencia familiar</option><option>Otro</option>
           </select>
         </div>
@@ -757,26 +757,13 @@ tr:last-child td { border-bottom: none; }
   <div class="modal" style="max-width:560px">
     <h3>⬆️ Importar datos a Google Sheets</h3>
     <p style="font-size:0.78rem;color:var(--muted);margin-bottom:18px;line-height:1.6">
-      Cargá un archivo <strong>.json</strong> exportado desde esta webapp, o usá los <strong>datos semilla</strong> (los 38 alumnos originales del curso 3004).
+      Cargá un archivo <strong>.json</strong> exportado desde esta webapp.
       Los registros existentes en Sheets serán actualizados si comparten el mismo ID.
     </p>
 
     <!-- Opciones -->
     <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
-      <!-- Opción A: semilla -->
-      <div class="ci-item" style="cursor:pointer;transition:border-color 0.2s" id="import-opt-seed"
-           onclick="selectImportOpt('seed')"
-           style="border:1px solid var(--border);border-radius:10px;padding:14px 16px">
-        <div style="display:flex;align-items:center;gap:10px">
-          <span style="font-size:1.4rem">🌱</span>
-          <div>
-            <div style="font-size:0.82rem;font-weight:600">Datos semilla — Curso 3004</div>
-            <div style="font-size:0.7rem;color:var(--muted)">38 alumnos + entregas + comunicaciones originales</div>
-          </div>
-          <span class="pill p-green" style="margin-left:auto">Recomendado</span>
-        </div>
-      </div>
-      <!-- Opción B: archivo JSON -->
+      <!-- Archivo JSON -->
       <div class="ci-item" id="import-opt-file"
            style="cursor:pointer;transition:border-color 0.2s"
            onclick="document.getElementById('import-file-input').click()">
@@ -832,6 +819,13 @@ tr:last-child td { border-bottom: none; }
 <div class="overlay" id="modal-seg">
   <div class="modal" style="max-width:400px">
     <h3>Editar Seguimiento</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;padding:10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border)">
+      <span class="leg"><span class="leg-dot" style="background:var(--green)"></span><span style="font-size:0.65rem;color:var(--muted)">MB – Muy Buen Avance</span></span>
+      <span class="leg"><span class="leg-dot" style="background:var(--accent2)"></span><span style="font-size:0.65rem;color:var(--muted)">B – Buen avance</span></span>
+      <span class="leg"><span class="leg-dot" style="background:#c8a800"></span><span style="font-size:0.65rem;color:var(--muted)">R – Avance Regular</span></span>
+      <span class="leg"><span class="leg-dot" style="background:var(--red)"></span><span style="font-size:0.65rem;color:var(--muted)">NC – Sin contacto</span></span>
+      <span class="leg"><span class="leg-dot" style="background:var(--red)"></span><span style="font-size:0.65rem;color:var(--muted)">A – Abandonó</span></span>
+    </div>
     <div id="modal-seg-body"></div>
     <div class="modal-btns">
       <button class="btn btn-ghost" onclick="closeModal('modal-seg')">Cancelar</button>
@@ -845,17 +839,18 @@ tr:last-child td { border-bottom: none; }
 // CONFIG
 // ════════════════════════════════════════════════════════
 const GOOGLE_CLIENT_ID = '153536227902-vd3lbfadha1jib7cl2c06cvsmsv9j5ag.apps.googleusercontent.com';
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbznZpV0hozVNJZFuVD5zDwrb7Mpag_uuVXUndPU2HmHC7VXd_mYlEzpG8-dSEW_JNMh6g/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzxXJqUiLpQiqpcMxZuq8P7MvGesBxqB7q9zjNdj7rnGzKL4E0QZTG9ydocjRzyk-tGBQ/exec';
 
 // Mapa de cursos: por cada curso, quién es instructor y quién es visor
 // spreadsheetId se completa cuando se creen las Sheets de los otros cursos
 const CURSOS_CONFIG = {
   '3004': {
     nombre:        'Electricista en Inmuebles',
-    icono:         '⚡',
+//    icono:         '⚡',
+    icono:         '🏡',
     instructores:  ['rojas2109@gmail.com', 'mis.cursos.de.fp@gmail.com'],
-    visores:       ['carlorodriguez@abc.gob.ar', 'nchimento@abc.gob.ar', 'marimendez@abc.gob.ar'],
-    spreadsheetId: '1bKL3LwbDFhqTsLhM9yiMJn5bqjCbmHe7QVhZ3X9pRsY',
+    visores:       ['carlorodriguez@abc.gob.ar', 'marimendez@abc.gob.ar'],
+    spreadsheetId: '1LsHTntVkI9RrjB_FrmgACIsxWrRwUl2f6n67zdAGEL0',
     info: {
       numero: 3004, cfp: 401,
       inicio: '2026-03-03', fin: '2027-03-03', duracion: 810,
@@ -865,16 +860,17 @@ const CURSOS_CONFIG = {
     }
   },
   '2946': {
-    nombre:        'Electricista Industrial',
-    icono:         '🏭',
+    nombre:        'Electricista en Inmuebles',
+//    icono:         '🏭',
+    icono:         '🏠',
     instructores:  ['rojas2109@gmail.com', 'mis.cursos.de.fp@gmail.com'],
-    visores:       ['carlorodriguez@abc.gob.ar', 'nchimento@abc.gob.ar', 'marimendez@abc.gob.ar'],
-    spreadsheetId: '1-aU7MI5_Oq5NxjJronx_xYtUYoJ29B8rhhukTw82qJE',
+    visores:       ['nchimento@abc.gob.ar'],
+    spreadsheetId: '1de1i0vmADktpRVufmYoeZfQ7vn_DFOFKnrdZHW8uKqI',
     info: {
       numero: 2946, cfp: 401,
       inicio: '2026-03-03', fin: '2027-03-03', duracion: 810,
       instructor: 'SCHECHTEL, Rodrigo Javier',
-      lugar: 'Subsede Villa Parodi – Piedra Buena 1464',
+      lugar: 'Araucanos 930',
       horarios: 'Por confirmar'
     }
   },
@@ -882,8 +878,8 @@ const CURSOS_CONFIG = {
     nombre:        'Robótica y Automatización',
     icono:         '🤖',
     instructores:  ['rodrigoschechtel@abc.gob.ar', 'mis.cursos.de.fp@gmail.com'],
-    visores:       ['carlorodriguez@abc.gob.ar', 'nchimento@abc.gob.ar', 'marimendez@abc.gob.ar'],
-    spreadsheetId: '1NR6zh1FCLlLEPxysXCzC3Xji_M-9wb5ZH-ZAlVBzEuE',
+    visores:       ['carlorodriguez@abc.gob.ar', 'marimendez@abc.gob.ar'],
+    spreadsheetId: '1lVSzcBRl8SrmhSbJKAP153A8K9Xu4MxbP2DXOAc9QWw',
     info: {
       numero: 3054, cfp: 401,
       inicio: '2026-03-03', fin: '2027-03-03', duracion: 810,
@@ -896,8 +892,8 @@ const CURSOS_CONFIG = {
     nombre:        'Programador de Automatización y Robótica',
     icono:         '💻',
     instructores:  ['rodrigoschechtel@abc.gob.ar', 'mis.cursos.de.fp@gmail.com'],
-    visores:       ['carlorodriguez@abc.gob.ar', 'nchimento@abc.gob.ar', 'marimendez@abc.gob.ar'],
-    spreadsheetId: '1PgX5CPiYOaM72ZlTKCJgqNlpVIybTpDwgliMcKwBkSI',
+    visores:       ['', ''],
+    spreadsheetId: '1H9UMe0RyvconPI-Xj7pq3fBFmdG3__o7',
     info: {
       numero: 3055, cfp: 401,
       inicio: '2026-03-03', fin: '2027-03-03', duracion: 810,
@@ -1000,16 +996,38 @@ function mostrarSelectorCursos(disponibles) {
     img.style.display = 'block';
   }
 
-  // Generar cards de cursos
-  document.getElementById('curso-cards-list').innerHTML = disponibles.map(c => `
-    <div class="curso-card" onclick="seleccionarCurso('${c.id}')">
-      <div>
-        <div class="curso-num">Curso N° ${c.id}</div>
-        <div class="curso-name">${c.icono} ${c.nombre}</div>
-        <div style="font-size:0.62rem;color:var(--muted);margin-top:2px;font-family:var(--mono)">${c.rol === 'instructor' ? '✏️ Instructor' : '👁 Visor'}</div>
-      </div>
-      <span class="curso-arrow">→</span>
-    </div>`).join('');
+  // Generar cards con datos base primero
+  const renderCards = (infos) => {
+    document.getElementById('curso-cards-list').innerHTML = disponibles.map(c => {
+      const info = infos[c.id];
+      const numCurso = info ? info.num_curso || c.id : c.id;
+      const nombre   = info ? info['nombre curso'] || c.nombre : c.nombre;
+      return `
+      <div class="curso-card" onclick="seleccionarCurso('${c.id}')">
+        <div>
+          <div class="curso-num">Curso N° ${numCurso}</div>
+          <div class="curso-name">${c.icono} ${nombre}</div>
+          <div style="font-size:0.62rem;color:var(--muted);margin-top:2px;font-family:var(--mono)">${c.rol === 'instructor' ? '✏️ Instructor' : '👁 Visor'}</div>
+        </div>
+        <span class="curso-arrow">→</span>
+      </div>`;
+    }).join('');
+  };
+
+  // Mostrar cards inmediatamente con datos base
+  renderCards({});
+
+  // Pre-cargar Info_Centro de cada curso en paralelo y actualizar
+  const precargas = disponibles.map(c =>
+    sheetsGetCurso('Info_Centro', c.id)
+      .then(rows => ({ id: c.id, info: rows && rows.length ? rows[0] : null }))
+      .catch(() => ({ id: c.id, info: null }))
+  );
+  Promise.all(precargas).then(resultados => {
+    const infos = {};
+    resultados.forEach(r => { if (r.info) infos[r.id] = r.info; });
+    renderCards(infos);
+  });
 }
 
 function seleccionarCurso(cursoId) {
@@ -1117,6 +1135,16 @@ async function sheetsGet(sheet) {
   return json.data;
 }
 
+async function sheetsGetCurso(sheet, cursoId) {
+  const res = await fetch(SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify({ action: 'getAll', sheet, curso: cursoId, userEmail: AUTH.user ? AUTH.user.email : '' })
+  });
+  const json = await res.json();
+  if (!json.ok) throw new Error(json.error);
+  return json.data;
+}
+
 async function sheetsUpsert(sheet, row) {
   const cursoId = AUTH.cursoId || '3004';
   const userEmail = AUTH.user ? AUTH.user.email : 'visor';
@@ -1178,20 +1206,37 @@ async function loadAllData() {
   const cfg = CURSOS_CONFIG[cursoId];
   setLoading(true, `Cargando datos del Curso N° ${cursoId}...`);
   try {
-    const [alumnos, seguRows, segRows2, entregas, comunicaciones] = await Promise.all([
+    const [alumnos, seguRows, segRows2, entregas, comunicaciones, infoCentro] = await Promise.all([
       sheetsGet('Alumnos'),
       sheetsGet('1er. Semestre'),
       sheetsGet('2do. Semestre'),
       sheetsGet('Entregas'),
-      sheetsGet('Comunicaciones')
+      sheetsGet('Comunicaciones'),
+      sheetsGet('Info_Centro')
     ]);
+
+    // Datos base del config (fallback)
     DB.curso = { ...cfg.info, nombre: cfg.nombre };
+
+    // Sobreescribir con datos dinámicos de la Sheet Info_Centro
+    if (infoCentro && infoCentro.length > 0) {
+      const info = infoCentro[0];
+      if (info.num_curso)     DB.curso.numero    = info.num_curso;
+      if (info.cfp)           DB.curso.cfp       = info.cfp;
+      if (info['nombre curso']) DB.curso.nombre  = info['nombre curso'];
+      if (info.duracion)      DB.curso.duracion  = info.duracion;
+      if (info.inicio)        DB.curso.inicio    = isoToDMY(String(info.inicio));
+      if (info.final)         DB.curso.fin       = isoToDMY(String(info.final));
+      if (info.horario)       DB.curso.horarios  = info.horario;
+      if (info.direccion)     DB.curso.lugar     = info.direccion;
+    }
+
     DB.alumnos = alumnos.map(a => ({ ...a, id: parseInt(a.id) || a.id, nacimiento: isoToDMY(a.nacimiento) }));
     DB.seguimiento  = parseSeguimiento(seguRows,  1);
     DB.seguimiento2 = parseSeguimiento(segRows2, 21);
     DB.entregas = entregas.map(e => ({ ...e, id: parseInt(e.id)||e.id, calificacion: parseInt(e.calificacion)||0, practica: parseInt(e.practica)||0 }));
     DB.comunicaciones = comunicaciones.map(c => ({ ...c, id: parseInt(c.id)||c.id }));
-    setConn('connected', `✓ Curso ${cursoId}<br>${DB.alumnos.length} alumnos`);
+    setConn('connected', `✓ Conectado<br>✓ ${DB.alumnos.length} alumnos`);
     setLoading(false);
     return true;
   } catch(err) {
@@ -1211,10 +1256,26 @@ async function initApp(cursoId) {
       badge.innerHTML = '<span class="pill p-orange" style="margin:4px 10px 8px;display:block;text-align:center">👁 Modo Visor</span>';
       document.querySelector('.nav').prepend(badge);
     }
-    // Actualizar sidebar footer con el curso activo
+    // Actualizar subtítulos con número de curso dinámico
+    const numCurso = DB.curso.numero || AUTH.cursoId;
+    const elAlumnosSub = document.getElementById('alumnos-subtitle');
+    const elFormSub = document.getElementById('form-alumno-subtitle');
+    if (elAlumnosSub) elAlumnosSub.textContent = `Registro completo del curso ${numCurso}`;
+    if (elFormSub) elFormSub.textContent = `Registrar en el curso ${numCurso}`;
+
+    // Actualizar sidebar con datos dinámicos de DB.curso
     const cfg = CURSOS_CONFIG[AUTH.cursoId || '3004'];
-    document.getElementById('footer-curso-nombre').textContent = `${cfg.icono} ${cfg.nombre}`;
-    document.getElementById('footer-curso-num').textContent = `Curso N° ${AUTH.cursoId} · 2026–2027`;
+    const c = DB.curso;
+    // Chip dorado — actualizar con nombre dinámico
+    document.getElementById('sidebar-curso-num').textContent = `Curso N° ${c.numero}`;
+    document.getElementById('sidebar-curso-nombre').textContent = `${cfg.icono} ${c.nombre}`;
+    // Header: CFP N° X · AÑO
+    const anioCiclo = c.inicio ? c.inicio.split('/')[2] || c.inicio.split('-')[0] : new Date().getFullYear();
+    document.getElementById('sidebar-cfp-info').textContent = `CFP N° ${c.cfp} · ${anioCiclo}`;
+    // Footer: icono + nombre del curso y período
+    document.getElementById('footer-curso-nombre').textContent = `${cfg.icono} ${c.nombre}`;
+    const finAnio = c.fin ? c.fin.split('/')[2] || c.fin.split('-')[0] : '';
+    document.getElementById('footer-curso-num').textContent = `Curso N° ${c.numero} · ${anioCiclo}–${finAnio}`;
   }
 }
 
@@ -1284,7 +1345,7 @@ function toggleSidebar() { document.getElementById('sidebar').classList.toggle('
 // HELPERS
 // ════════════════════════════════════════════════════════
 function estadoPill(e) {
-  const m = {'Regular':'p-blue','Con PCP':'p-purple','Reincorporado':'p-teal','Abandonó':'p-red','Egresó':'p-green'};
+  const m = {'Trayectoria Continua':'p-blue','Bajo PCP':'p-purple','Reinserción lograda':'p-teal','Deserción no recuperada':'p-red','Egresó':'p-green'};
   return `<span class="pill ${m[e]||'p-muted'}">${e}</span>`;
 }
 function notaScore(n) {
@@ -1303,6 +1364,8 @@ function canalPill(c) {
 }
 function fmtDate(d) {
   if (!d || d === 'undefined' || d === '') return '—';
+  // Ya viene como DD/MM/AAAA (resultado de isoToDMY)
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(String(d))) return d;
   // Si ya viene como YYYY-MM-DD
   if (/^\d{4}-\d{2}-\d{2}$/.test(d)) {
     const p = d.split('-');
@@ -1372,6 +1435,11 @@ function donutHTML(segments, centerVal, centerLbl, legendItems) {
 
 function renderDashboard() {
   const c = DB.curso; const a = DB.alumnos; const e = DB.entregas;
+  const cfg = CURSOS_CONFIG[AUTH.cursoId || '3004'];
+
+  // Subtítulo dinámico
+  const subtitulo = document.getElementById('dash-subtitle');
+  if (subtitulo) subtitulo.textContent = `${c.nombre} · CFP ${c.cfp} · Ciclo ${new Date().getFullYear()}`;
 
   // Badges
   document.getElementById('dash-badges').innerHTML = `
@@ -1381,7 +1449,7 @@ function renderDashboard() {
 
   // Curso info
   document.getElementById('curso-info-cards').innerHTML = `
-    <div class="ci-item"><div class="ci-label">Especialidad</div><div class="ci-val">⚡ ${c.nombre}</div></div>
+    <div class="ci-item"><div class="ci-label">Especialidad</div><div class="ci-val">${cfg.icono} ${c.nombre}</div></div>
     <div class="ci-item"><div class="ci-label">Instructor</div><div class="ci-val">${c.instructor}</div></div>
     <div class="ci-item"><div class="ci-label">Horarios</div><div class="ci-val">${c.horarios}</div></div>
     <div class="ci-item"><div class="ci-label">Duración</div><div class="ci-val">${c.duracion} hs cátedra</div></div>
@@ -1391,9 +1459,9 @@ function renderDashboard() {
   // Counts
   const estados = {};
   a.forEach(al => { estados[al.estado] = (estados[al.estado]||0)+1; });
-  const pcp = (estados['Con PCP']||0) + (estados['Reincorporado']||0);
-  const abandonados = estados['Abandonó']||0;
-  const regulares = estados['Regular']||0;
+  const pcp = (estados['Bajo PCP']||0) + (estados['Reinserción lograda']||0) + (estados['Con PCP']||0) + (estados['Reincorporado']||0);
+  const abandonados = (estados['Deserción no recuperada']||0) + (estados['Abandonó']||0);
+  const regulares = (estados['Trayectoria Continua']||0) + (estados['Regular']||0);
   const entregaron = e.filter(x=>x.entrego==='Si').length;
   const notas = e.filter(x=>parseInt(x.calificacion)>0).map(x=>parseInt(x.calificacion));
   const promedio = notas.length ? Math.round(notas.reduce((a,b)=>a+b,0)/notas.length) : 0;
@@ -1403,14 +1471,14 @@ function renderDashboard() {
   document.getElementById('kpi-grid').innerHTML = `
     <div class="kpi c-blue"><div class="kpi-label">Total Alumnos</div><div class="kpi-value" style="color:var(--accent2)">${a.length}</div><div class="kpi-sub">Curso ${c.numero}</div></div>
     <div class="kpi c-purple"><div class="kpi-label">Bajo PCP</div><div class="kpi-value" style="color:var(--purple)">${pcp}</div><div class="kpi-sub">${Math.round(pcp/total*100)}% del curso</div></div>
-    <div class="kpi c-green"><div class="kpi-label">Trayectorias Continuas</div><div class="kpi-value" style="color:var(--green)">${regulares}</div><div class="kpi-sub">Sin PCP activo</div></div>
+    <div class="kpi c-green"><div class="kpi-label">Trayectoria Continua</div><div class="kpi-value" style="color:var(--green)">${regulares}</div><div class="kpi-sub">Sin PCP activo</div></div>
     <div class="kpi c-red"><div class="kpi-label">Deserción no recuperada</div><div class="kpi-value" style="color:var(--red)">${abandonados}</div><div class="kpi-sub">${Math.round(abandonados/total*100)}% del curso</div></div>
     <div class="kpi c-gold"><div class="kpi-label">Promedio Notas</div><div class="kpi-value" style="color:var(--accent)">${promedio}</div><div class="kpi-sub">/ 100 puntos</div></div>
     <div class="kpi c-teal"><div class="kpi-label">Entregas Recibidas</div><div class="kpi-value" style="color:var(--teal)">${entregaron}</div><div class="kpi-sub">de ${e.length} totales</div></div>`;
 
   // ── DONA 1: MATRÍCULA BÁSICA ──────────────────────────
   // Solo alumnos activos (excluye Abandonó / Deserción no recuperada)
-  const alumnosActivos = a.filter(al => al.estado !== 'Abandonó');
+  const alumnosActivos = a.filter(al => al.estado !== 'Abandonó' && al.estado !== 'Deserción no recuperada' && al.estado !== 'Egresó');
   const genCounts = { M:0, F:0, X:0 };
   alumnosActivos.forEach(al => { const g = al.gen||'X'; genCounts[g]=(genCounts[g]||0)+1; });
   const matriculaActiva = alumnosActivos.length || 1;
@@ -1429,18 +1497,39 @@ function renderDashboard() {
 
   // ── DONA 2: CONDICIÓN ACADÉMICA ───────────────────────
   const condMap = {
-    'Regular':       { label:'Trayectorias Continuas',  color:'var(--accent2)' },
-    'Con PCP':       { label:'Bajo PCP',                color:'var(--purple)'  },
-    'Reincorporado': { label:'Reinserción lograda',      color:'var(--teal)'    },
-    'Abandonó':      { label:'Deserción no recuperada',  color:'var(--red)'     },
-    'Egresó':        { label:'Egresó',                  color:'var(--green)'   },
+    'Trayectoria Continua': { label:'Trayectoria Continua',  color:'var(--accent2)' },
+    'Regular':                { label:'Trayectoria Continua',  color:'var(--accent2)' },
+    'Bajo PCP':               { label:'Bajo PCP',                color:'var(--purple)'  },
+    'Con PCP':                { label:'Bajo PCP',                color:'var(--purple)'  },
+    'Reinserción lograda':    { label:'Reinserción lograda',      color:'var(--teal)'    },
+    'Reincorporado':          { label:'Reinserción lograda',      color:'var(--teal)'    },
+    'Deserción no recuperada':{ label:'Deserción no recuperada',  color:'var(--red)'     },
+    'Abandonó':               { label:'Deserción no recuperada',  color:'var(--red)'     },
+    'Egresó':                 { label:'Egresó',                  color:'var(--green)'   },
   };
-  const condSegs = Object.entries(condMap)
-    .filter(([k])=> estados[k])
-    .map(([k,v])=>({ value:estados[k], color:v.color, label:v.label }));
-  const condLegend = Object.entries(condMap)
-    .filter(([k])=> estados[k])
-    .map(([k,v])=>({ color:v.color, label:v.label, val:estados[k], pct:Math.round(estados[k]/total*100) }));
+  // Agrupar estados viejos y nuevos bajo la misma etiqueta
+  const condAgrupado = {};
+  a.forEach(al => {
+    const cfg = condMap[al.estado];
+    if (cfg) {
+      condAgrupado[cfg.label] = (condAgrupado[cfg.label]||0) + 1;
+    } else {
+      condAgrupado['Trayectoria Continua'] = (condAgrupado['Trayectoria Continua']||0) + 1;
+    }
+  });
+  const condColors = {
+    'Trayectoria Continua': 'var(--accent2)',
+    'Bajo PCP':               'var(--purple)',
+    'Reinserción lograda':    'var(--teal)',
+    'Deserción no recuperada':'var(--red)',
+    'Egresó':                 'var(--green)',
+  };
+  const condSegs = Object.entries(condAgrupado)
+    .filter(([,v]) => v > 0)
+    .map(([k,v]) => ({ value:v, color:condColors[k], label:k }));
+  const condLegend = Object.entries(condAgrupado)
+    .filter(([,v]) => v > 0)
+    .map(([k,v]) => ({ color:condColors[k], label:k, val:v, pct:Math.round(v/total*100) }));
   document.getElementById('dona-estados').innerHTML =
     donutHTML(condSegs, a.length, 'alumnos', condLegend);
 
@@ -1529,7 +1618,7 @@ function renderDashboard() {
 // ════════════════════════════════════════════════════════
 let alumnoFilter = 'Todos';
 function renderAlumnos() {
-  const estados = ['Todos','Regular','Con PCP','Reincorporado','Abandonó','Egresó'];
+  const estados = ['Todos','Trayectoria Continua','Bajo PCP','Reinserción lograda','Deserción no recuperada','Egresó'];
   document.getElementById('filter-estado').innerHTML = estados.map(e=>`
     <button class="fbtn ${alumnoFilter===e?'on':''}" onclick="alumnoFilter='${e}';renderAlumnos()">${e}</button>`).join('');
   const q = document.getElementById('search-alumnos')?.value.toLowerCase()||'';
@@ -1602,8 +1691,10 @@ function editAlumno(id) {
   document.getElementById('f-nacimiento').value = a.nacimiento || '';
   document.getElementById('f-tel').value = a.tel || '';
   document.getElementById('f-email').value = a.email || '';
+  document.getElementById('f-direccion').value = a.direccion || '';
+  document.getElementById('f-nacionalidad').value = a.nacionalidad || 'Argentina';
   document.getElementById('f-estado').value = a.estado;
-  document.getElementById('f-motivo').value = a.motivoActivacion || 'Alumno Regular';
+  document.getElementById('f-motivo').value = (a.motivoActivacion === 'Alumno Regular' || !a.motivoActivacion) ? '' : a.motivoActivacion;
   document.getElementById('f-activacion').value = a.fechaActivacion || '';
   document.getElementById('f-cronograma').value = a.cronograma || '';
   document.getElementById('f-tutoria').value = a.proximaTutoria || '';
@@ -1613,10 +1704,11 @@ function editAlumno(id) {
 function resetAlumnoForm() {
   document.getElementById('form-alumno-title').textContent = 'Nuevo Alumno';
   document.getElementById('edit-alumno-id').value = '';
-  ['f-nombre','f-nacimiento','f-dni','f-tel','f-email','f-activacion','f-tutoria','f-obs'].forEach(id=>document.getElementById(id).value='');
+  ['f-nombre','f-nacimiento','f-dni','f-tel','f-email','f-direccion','f-activacion','f-tutoria','f-obs'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-nacionalidad').value = 'Argentina';
   document.getElementById('f-gen').value = 'M';
-  document.getElementById('f-estado').value = 'Regular';
-  document.getElementById('f-motivo').value = 'Alumno Regular';
+  document.getElementById('f-estado').value = 'Trayectoria Continua';
+  document.getElementById('f-motivo').value = '';
   document.getElementById('f-cronograma').value = '';
 }
 
@@ -1632,6 +1724,8 @@ async function submitAlumno(e) {
     nacimiento: document.getElementById('f-nacimiento').value.trim(),
     tel: document.getElementById('f-tel').value.trim(),
     email: document.getElementById('f-email').value.trim(),
+    direccion: document.getElementById('f-direccion').value.trim(),
+    nacionalidad: document.getElementById('f-nacionalidad').value.trim() || 'Argentina',
     estado: document.getElementById('f-estado').value,
     motivoActivacion: document.getElementById('f-motivo').value,
     fechaActivacion: document.getElementById('f-activacion').value,
@@ -1667,6 +1761,15 @@ async function deleteAlumno(id) {
     await sheetsDelete('Alumnos', id);
     DB.alumnos = DB.alumnos.filter(x=>x.id!==id);
     delete DB.seguimiento[id];
+    // Renumerar IDs localmente igual que en Sheets
+    const nuevoSeguimiento = {};
+    DB.alumnos.forEach((al, idx) => {
+      const oldId = al.id;
+      const newId = idx + 1;
+      if (DB.seguimiento[oldId]) nuevoSeguimiento[newId] = DB.seguimiento[oldId];
+      al.id = newId;
+    });
+    DB.seguimiento = nuevoSeguimiento;
     toast('Alumno eliminado de Sheets', 'error');
   } catch(err) { toast('Error: ' + err.message, 'error'); }
   setLoading(false);
@@ -1723,7 +1826,7 @@ function openSegModal(id) {
   const semFin  = semBase + 19;
   const segData = semestreActivo === 1 ? DB.seguimiento : DB.seguimiento2;
   const seg = segData[id] || {};
-  const cols = ['C','NC','A','MB','R','B'];
+  const cols = ['MB','B','R','NC','A'];
   let html = `<p style="font-size:0.82rem;margin-bottom:4px;font-weight:600">${a.nombre}</p>
     <p style="font-size:0.65rem;color:var(--muted);margin-bottom:14px;font-family:var(--mono)">${semestreActivo === 1 ? '1er Semestre · Sem 1–20' : '2do Semestre · Sem 21–40'}</p>`;
   for(let i=semBase; i<=semFin; i++) {
@@ -1982,7 +2085,6 @@ function toast(msg, type='success') {
 // ════════════════════════════════════════════════════════
 
 // Los datos semilla completos para importar
-const SEED_DATA = {"alumnos":[{"id":1,"nombre":"Altamirano, Lautaro","gen":"M","dni":"50840017","tel":"1173621940","email":"","fechaActivacion":"2026-03-03","motivoActivacion":"Enfermedad","tipoAusencia":"Alumno","cronograma":"Si","estado":"Con PCP","ultimoContacto":"2026-03-03","proximaTutoria":"2026-03-17","observaciones":"no tiene acceso a internet, se envían guías impresas"},{"id":2,"nombre":"Altamirano, Pablo","gen":"M","dni":"26100538","tel":"2914046024","email":"","fechaActivacion":"2026-03-03","motivoActivacion":"Razones laborales","tipoAusencia":"Alumno","cronograma":"Si","estado":"Reincorporado","ultimoContacto":"2026-03-03","proximaTutoria":"2026-03-17","observaciones":"no tiene acceso a internet, se envían guías impresas"},{"id":3,"nombre":"Baruta Alvarez, Cristian Agustin","gen":"M","dni":"44882079","tel":"2915006917","email":"","fechaActivacion":"2026-03-03","motivoActivacion":"Razones laborales","tipoAusencia":"Alumno","cronograma":"Si","estado":"Con PCP","ultimoContacto":"2026-03-03","proximaTutoria":"2026-03-17","observaciones":"no tiene acceso a internet, se envían guías impresas"},{"id":4,"nombre":"Blanco, Mauro","gen":"X","dni":"","tel":"2932400446","email":"","fechaActivacion":"2026-03-03","motivoActivacion":"Enfermedad","tipoAusencia":"Alumno","cronograma":"Si","estado":"Abandonó","ultimoContacto":"2026-03-03","proximaTutoria":"2026-03-17","observaciones":"no tiene acceso a internet, se envían guías impresas"},{"id":5,"nombre":"Canullan, Ruben Hector","gen":"X","dni":"27056146","tel":"2914321023","email":"","fechaActivacion":"2026-03-03","motivoActivacion":"Emergencia familiar","tipoAusencia":"Alumno","cronograma":"Si","estado":"Reincorporado","ultimoContacto":"2026-03-03","proximaTutoria":"2026-03-17","observaciones":"no tiene acceso a internet, se envían guías impresas"},{"id":6,"nombre":"Colmegna, Angel Dario","gen":"X","dni":"33717531","tel":"2915204999","email":"","fechaActivacion":"2026-03-07","motivoActivacion":"Razones laborales","tipoAusencia":"Alumno","cronograma":"Si","estado":"Con PCP","ultimoContacto":"2026-03-03","proximaTutoria":"2026-03-17","observaciones":"no tiene acceso a internet, se envían guías impresas"},{"id":7,"nombre":"Contreras, Rodolfo Darío","gen":"X","dni":"17021916","tel":"2915011806","email":"","fechaActivacion":"2026-03-08","motivoActivacion":"Razones laborales","tipoAusencia":"Alumno","cronograma":"Si","estado":"Abandonó","ultimoContacto":"2026-03-03","proximaTutoria":"2026-03-17","observaciones":"no tiene acceso a internet, se envían guías impresas"},{"id":8,"nombre":"Corezzola, Pablo Gabriel","gen":"X","dni":"32228981","tel":"2915277604","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":9,"nombre":"Diaz, Julian Alberto","gen":"X","dni":"46813312","tel":"2914718243","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":10,"nombre":"Flores, Fabrizio Leandro","gen":"M","dni":"47117505","tel":"2915717587","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":11,"nombre":"Flores, Pablo Enrique","gen":"M","dni":"23595050","tel":"2915073466","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":12,"nombre":"Gamarra, Rodrigo","gen":"M","dni":"42737844","tel":"2915238513","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":13,"nombre":"Gomez, Sergio","gen":"M","dni":"24429442","tel":"2914461083","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":14,"nombre":"Goñi, Rodrigo Sebastian","gen":"M","dni":"26645552","tel":"2915115300","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":15,"nombre":"Haag, Braian German","gen":"M","dni":"28372087","tel":"3515056323","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":16,"nombre":"Jara, Gabriel Agustin","gen":"M","dni":"48106548","tel":"2915351700","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":17,"nombre":"Lepun, Oscar Osvaldo","gen":"M","dni":"18630215","tel":"2915078957","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":18,"nombre":"López, Emanuel Ivan","gen":"M","dni":"38320594","tel":"2915014453","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":19,"nombre":"Maccia, Juan Carlos","gen":"M","dni":"25576918","tel":"2914163323","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":20,"nombre":"Maulen, Carlos Ivan","gen":"M","dni":"48257079","tel":"2914644616","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":21,"nombre":"Monzón, Martin Alberto","gen":"M","dni":"","tel":"2915276528","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":22,"nombre":"Morales, Ivan","gen":"M","dni":"13671911","tel":"2984870576","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":23,"nombre":"Niz, Jonatan","gen":"M","dni":"33912564","tel":"1130212788","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":24,"nombre":"Pueblos, Adrián","gen":"M","dni":"23574471","tel":"2915237441","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":25,"nombre":"Rodriguez, Alejandro Emanuel","gen":"M","dni":"28501169","tel":"2914461781","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":26,"nombre":"Rolando Barros, Pablo Alberto","gen":"M","dni":"20568332","tel":"2914491616","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":27,"nombre":"Roldan Vroiza, Marcelo Ignacio","gen":"M","dni":"46114586","tel":"2914316840","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":28,"nombre":"Romero, Leonardo Yoel","gen":"M","dni":"35909233","tel":"1167995319","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":29,"nombre":"Rosales, Luis Sebastian","gen":"M","dni":"29510440","tel":"2915111202","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":30,"nombre":"Salazar, Ariel","gen":"M","dni":"20757435","tel":"2914672075","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":31,"nombre":"Salazar, Tiago Santino","gen":"M","dni":"46939167","tel":"2914657673","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":32,"nombre":"Salazar, Tomás","gen":"M","dni":"20903315","tel":"2194229479","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":33,"nombre":"Vazquez, Cesar Daniel","gen":"M","dni":"25777900","tel":"2914629672","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":34,"nombre":"Villanueva, Cesar Omar","gen":"M","dni":"29851970","tel":"2914628489","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":35,"nombre":"Sosa, Ana","gen":"F","dni":"","tel":"2914636875","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":36,"nombre":"Pérez, Laura","gen":"F","dni":"","tel":"2914425831","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":37,"nombre":"Torres, Belgica","gen":"F","dni":"","tel":"2915036110","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""},{"id":38,"nombre":"García, Maria Sol","gen":"F","dni":"","tel":"2915035777","email":"","fechaActivacion":"","motivoActivacion":"Alumno Regular","tipoAusencia":"","cronograma":"","estado":"Regular","ultimoContacto":"","proximaTutoria":"","observaciones":""}],"seguimiento":[{"id":1,"nombre":"Altamirano, Lautaro","sem1":"C"},{"id":2,"nombre":"Altamirano, Pablo","sem1":"C"},{"id":3,"nombre":"Baruta Alvarez, Cristian Agustin","sem1":"B"},{"id":4,"nombre":"Blanco, Mauro","sem1":"P"},{"id":5,"nombre":"Canullan, Ruben Hector","sem1":"V"},{"id":6,"nombre":"Colmegna, Angel Dario","sem1":"NC"},{"id":7,"nombre":"Contreras, Rodolfo Darío","sem1":"A"},{"id":10,"nombre":"Flores, Fabrizio Leandro","sem1":"NC"},{"id":11,"nombre":"Flores, Pablo Enrique","sem1":"NC"},{"id":13,"nombre":"Gomez, Sergio","sem1":"NC"}],"entregas":[{"id":1,"nombre":"Altamirano, Lautaro","modulo":"Módulo 1","practica":3,"fechaLimite":"2026-04-01","fechaEntrega":"2026-03-07","entrego":"Si","calificacion":100,"feedback":"Si","tipoEval":"Cuestionario online","observaciones":"tuvo dificultades con el conexionado"},{"id":2,"nombre":"Altamirano, Pablo","modulo":"Módulo 1","practica":3,"fechaLimite":"2026-04-01","fechaEntrega":"2026-03-08","entrego":"Si","calificacion":90,"feedback":"Si","tipoEval":"Teórico/Práctica","observaciones":""},{"id":3,"nombre":"Baruta Alvarez, Cristian Agustin","modulo":"Módulo 1","practica":3,"fechaLimite":"2026-04-01","fechaEntrega":"2026-03-09","entrego":"Si","calificacion":70,"feedback":"Si","tipoEval":"Cuestionario online","observaciones":""},{"id":4,"nombre":"Blanco, Mauro","modulo":"Módulo 1","practica":3,"fechaLimite":"2026-04-01","fechaEntrega":"2026-03-10","entrego":"Si","calificacion":80,"feedback":"Si","tipoEval":"Teórico/Práctica","observaciones":""},{"id":5,"nombre":"Canullan, Ruben Hector","modulo":"Módulo 1","practica":3,"fechaLimite":"2026-04-01","fechaEntrega":"2026-03-11","entrego":"Si","calificacion":80,"feedback":"Si","tipoEval":"Teórico/Práctica","observaciones":""}],"comunicaciones":[{"id":1,"nombre":"Altamirano, Lautaro","fecha":"","canal":"WhatsApp","tipoContacto":"Chispa","resumen":"resolvió dudas sobre el cálculo de sección.","requiereSeguimiento":"No","proximaAccion":"revisar práctica 3","registradoPor":"Instructor"},{"id":2,"nombre":"Altamirano, Pablo","fecha":"","canal":"Classroom","tipoContacto":"Tutoría programada","resumen":"resolvió dudas sobre el cálculo de sección.","requiereSeguimiento":"No","proximaAccion":"revisar práctica 1","registradoPor":"Instructor"}]};
 
 let importData = null;
 let importOpt = 'seed'; // 'seed' o 'file'
@@ -1994,24 +2096,15 @@ function openImport() {
   document.getElementById('import-preview').style.display = 'none';
   document.getElementById('import-progress').style.display = 'none';
   document.getElementById('import-file-name').textContent = 'Ningún archivo seleccionado';
-  document.getElementById('import-run-btn').disabled = false;
+  document.getElementById('import-run-btn').disabled = true;
   document.getElementById('import-cancel-btn').textContent = 'Cancelar';
-  // Auto-select seed
-  selectImportOpt('seed');
   openModal('modal-import');
 }
 
 function selectImportOpt(opt) {
   importOpt = opt;
-  const seedEl = document.getElementById('import-opt-seed');
   const fileEl = document.getElementById('import-opt-file');
-  seedEl.style.border = opt === 'seed' ? '2px solid var(--accent)' : '1px solid var(--border)';
-  fileEl.style.border = opt === 'file' ? '2px solid var(--accent)' : '1px solid var(--border)';
-  if (opt === 'seed') {
-    importData = SEED_DATA;
-    showImportPreview(SEED_DATA);
-    document.getElementById('import-run-btn').disabled = false;
-  }
+  if (fileEl) fileEl.style.border = '2px solid var(--accent)';
 }
 
 function onImportFileSelected(event) {
@@ -2138,8 +2231,19 @@ function exportarJSON() {
 
 // ── RECARGAR DESDE SHEETS ──
 async function recargarDesdeSheets() {
-  await loadAllData();
-  renderDashboard();
+  setLoading(true, 'Recargando datos desde Sheets...');
+  const ok = await loadAllData();
+  if (!ok) return;
+  // Re-renderizar la sección activa
+  const secActiva = document.querySelector('.section.active');
+  if (secActiva) {
+    const id = secActiva.id.replace('s-', '');
+    if (id === 'dashboard')    renderDashboard();
+    else if (id === 'alumnos') renderAlumnos();
+    else if (id === 'seguimiento') renderSeguimiento();
+    else if (id === 'entregas')    renderEntregas();
+    else if (id === 'comunicaciones') renderComunicaciones();
+  }
   toast('Datos recargados desde Sheets ✓', 'success');
 }
 
@@ -2175,15 +2279,21 @@ function abrirVentanaImpresion() {
   const notas = e.filter(x=>x.calificacion>0).map(x=>parseInt(x.calificacion));
   const promedio = notas.length ? Math.round(notas.reduce((a,b)=>a+b,0)/notas.length) : 0;
   const entregaron = e.filter(x=>x.entrego==='Si').length;
-  const pcp = (estados['Con PCP']||0)+(estados['Reincorporado']||0);
+  const pcp = (estados['Bajo PCP']||0)+(estados['Reinserción lograda']||0)+(estados['Con PCP']||0)+(estados['Reincorporado']||0);
 
-  const estadoColores = {'Regular':'#1a7abf','Con PCP':'#7c3aed','Reincorporado':'#0d9488','Abandonó':'#dc2626','Egresó':'#16a34a'};
+  const estadoColores = {
+    'Trayectoria Continua':'#1a7abf','Regular':'#1a7abf',
+    'Bajo PCP':'#7c3aed','Con PCP':'#7c3aed',
+    'Reinserción lograda':'#0d9488','Reincorporado':'#0d9488',
+    'Deserción no recuperada':'#dc2626','Abandonó':'#dc2626',
+    'Egresó':'#16a34a'
+  };
 
   const kpiHtml = [
     { label:'Total Alumnos', val: a.length, sub: `Curso ${c.numero}`, color:'#1a7abf' },
     { label:'Con PCP Activo', val: pcp, sub: `${Math.round(pcp/a.length*100||0)}% del curso`, color:'#7c3aed' },
-    { label:'Regulares', val: estados['Regular']||0, sub:'Sin PCP activo', color:'#16a34a' },
-    { label:'Abandonaron', val: estados['Abandonó']||0, sub:`${Math.round((estados['Abandonó']||0)/a.length*100||0)}% del curso`, color:'#dc2626' },
+    { label:'Regulares', val: (estados['Trayectoria Continua']||0)+(estados['Regular']||0), sub:'Sin PCP activo', color:'#16a34a' },
+    { label:'Abandonaron', val: (estados['Deserción no recuperada']||0)+(estados['Abandonó']||0), sub:`${Math.round(((estados['Deserción no recuperada']||0)+(estados['Abandonó']||0))/a.length*100||0)}% del curso`, color:'#dc2626' },
     { label:'Promedio Notas', val: promedio, sub:'/ 100 puntos', color:'#b45309' },
     { label:'Entregas Recibidas', val: entregaron, sub:`de ${e.length} totales`, color:'#0d9488' },
   ].map(k=>`
